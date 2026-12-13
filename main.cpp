@@ -37,14 +37,17 @@ double hz(string note){
 }
 
 string leng(string le){
+	string output;
+	if (le[4]=='.')output="(";
 	switch(le[3]){
-		case '1':return "full";
-		case '2':return "half";
-		case '3':return "triplets";
-		case '4':return "quarter";
-		case '8':return "eights";
-
+		case '1':output += "$full";break;
+		case '2':output += "$half";break;
+		case '3':output += "$triplets";break;
+		case '4':output += "$quarter";break;
+		case '8':output += "$eights";break;
 	}
+	if (le[4]=='.')output+="*1.5)";
+	return output;
 }
 
 void file(){
@@ -65,8 +68,9 @@ void file(){
 	while(getline(sheet,note)){
 		if (note.length() == 0)song <<endl;
 		else{
+		string x = leng(note);
 		song<<":beep frequency="<<hz(note)
-		    <<" length= $"<<leng(note)<<endl;
+		    <<" length= "<<x<<endl<<":delay "<<x<<endl;
 		}
 	}
 
