@@ -47,15 +47,6 @@ string leng(string le){
 	}
 }
 
-void manual(int bpm){
-	string note;
-	cout <<"give a note (note)(#,b,x)(the octaeve of the note)(the length of the note ex. 2 is half note)";
-	cin >> note;
-	//you write note if it isnt # or b u write x as the 2nd char and for the 3rd one u give what octave it is and teh 4th one is for a lenght of the note 
-	cout <<":beep frequency="<<hz(note)
-	     <<" length="<<1000*(4.0/(note[3]-'0'))*(60.0/bpm)<<"ms";
-
-}
 void file(){
 	string a;
 	cout <<"the name of the file: ";
@@ -87,10 +78,6 @@ int main(){
 	int x;
 	cin>>x;
 	bpm = 240000.0/x; // 60(second) * 4(its 4/4)*1000(for miliseconds)
-	cout <<"do u have a file with notes (y/n):";
-	char a;
-	cin >>a;
-	if (a=='n')manual(bpm);
-	else if(a=='y')file();
+	file();
 	return 0;
 }
