@@ -1,5 +1,6 @@
 #include <iostream>
 #include <math.h>
+#include <string>
 #include <fstream>
 
 using namespace std;
@@ -59,8 +60,9 @@ void file(){
 	string a;
 	cout <<"the name of the file: ";
 	cin >>a;
+	string output = a.substr(0, a.find_last_of('.'))+".rsc";
 	ifstream sheet(a);
-	ofstream song(a+".rsc");
+	ofstream song(output);
 	//lenghts of the notes 
 	song<< ":local full "<<bpm<<"ms"<<endl;
 	song<< ":local half "<<bpm/2<<"ms"<<endl;
@@ -70,8 +72,11 @@ void file(){
 	
 	string note;
 	while(getline(sheet,note)){
+		if (note.length() == 0)song <<endl;
+		else{
 		song<<":beep frequency="<<hz(note)
 		    <<" length= $"<<leng(note)<<endl;
+		}
 	}
 
 
