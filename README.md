@@ -24,7 +24,6 @@ When you run `./mikrosounds` the program asks for BPM(beats per minute) and afte
 |hb31|H flat, octave 3, full note|
 |dx28|D natural, octave 2, eighth note|
 ### Output
-the program 
 The program gives output into `filename.rsc`. 
 ### Adding the song to MikroTik
 1. Access your router using WebFig or WinBox.
